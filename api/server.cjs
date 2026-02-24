@@ -53,6 +53,25 @@ async function main() {
     }
   });
 
+  app.get("/api/cuisines", async (req, res) => {
+    try {
+      const raw = await loadZomatoRecords({ maxRows: MAX_ROWS, useCache: true });
+      const cuisineSet = new Set();
+      for (const r of raw) {
+        if (r.cuisines) {
+          String(r.cuisines).split(",").forEach((c) => {
+            const t = c.trim();
+            if (t) cuisineSet.add(t);
+          });
+        }
+      }
+      const cuisines = [...cuisineSet].sort();
+      res.json({ cuisines });
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
+
   app.post("/api/recommend", async (req, res) => {
     try {
       const body = req.body || {};

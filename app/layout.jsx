@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "AI Eats",
+  title: "FoodFinder – AI Restaurant Recommendations",
   description: "AI-powered restaurant recommendations",
 };
 

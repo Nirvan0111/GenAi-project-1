@@ -15,7 +15,7 @@ function RecommendationsPage({ children }) {
       <header style={styles.header}>
         <div style={styles.brandSection}>
           <span style={styles.brandLogo}>🍽</span>
-          <span style={styles.brandText}>AI Eats</span>
+          <span style={styles.brandText}>FoodFinder</span>
         </div>
         <div style={styles.headerControls}>
           <div style={styles.deliveryToggle}>
@@ -80,48 +80,6 @@ function RecommendationsPage({ children }) {
           </div>
         </section>
 
-        <section aria-label="Featured recommendations" style={styles.section}>
-          <div style={styles.sectionHeader}>
-            <h2 style={styles.sectionTitle}>Featured on AI Eats</h2>
-            <button style={styles.sectionLink}>See all</button>
-          </div>
-          <div style={styles.cardRow}>
-            {["Jack in the Box", "Papa Johns Pizza", "MJ Sushi", "Fire Bird"].map(
-              (name, idx) => (
-                <article key={name} style={styles.restaurantCard}>
-                  <div style={styles.restaurantImagePlaceholder} />
-                  <div style={styles.restaurantBody}>
-                    <h3 style={styles.restaurantName}>{name}</h3>
-                    <p style={styles.restaurantMeta}>
-                      4.{idx + 3}★ · 20–30 min · $$ · Popular nearby
-                    </p>
-                    <p style={styles.restaurantReasoning}>
-                      Great match based on your price range, location, and cuisine preferences.
-                    </p>
-                  </div>
-                </article>
-              )
-            )}
-          </div>
-        </section>
-
-        <section aria-label="Stores near you" style={styles.section}>
-          <div style={styles.sectionHeader}>
-            <h2 style={styles.sectionTitle}>Stores near you</h2>
-            <button style={styles.sectionLink}>See all</button>
-          </div>
-          <div style={styles.storeRow}>
-            {["BevMo!", "7-Eleven", "Safeway", "CVS", "Walgreens", "Gopuff"].map((store) => (
-              <div key={store} style={styles.storeBadge}>
-                <div style={styles.storeAvatar} />
-                <span style={styles.storeName}>{store}</span>
-                <span style={styles.storeMeta}>20 min</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Slot for wiring real recommendations later */}
         {children}
       </main>
     </div>

@@ -41,7 +41,18 @@ function assembleRecommendations(rankedRestaurants, reasoningItems = [], options
       .map((r) => [r.name, r.reasoning || ""])
   );
 
-  const mapped = list.map((r) => {
+  // Deduplicate by name + location before mapping
+  const seen = new Set();
+  const deduped = list.filter((r) => {
+    const nameKey = (r.name || "").toLowerCase().trim();
+    const locKey = (r.location ?? r["listed_in(city)"] ?? "").toLowerCase().trim();
+    const key = `${nameKey}|${locKey}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+
+  const mapped = deduped.map((r) => {
     const reasoning = reasoningByName.get(r.name) || "";
 
     return {
